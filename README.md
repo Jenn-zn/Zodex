@@ -66,6 +66,25 @@ codex --model <你的模型ID>
 
 Zodex 负责接入与路由，模型能力、额度和可用性仍由对应供应商决定。
 
+## 📥 下载安装
+
+### Windows 桌面版（推荐）
+
+**无需安装 Go、Node.js、Rust 或 Docker，下载安装包即可使用。**
+
+[**⬇️ 下载 Zodex v0.3.13 Windows x64 安装包**](https://github.com/Jenn-zn/Zodex/releases/download/v0.3.13/Zodex_0.3.13_x64-setup.exe)
+
+1. 下载 `Zodex_0.3.13_x64-setup.exe`。
+2. 双击安装包，按照安装向导完成安装。
+3. 从开始菜单或桌面快捷方式启动 **Zodex**。
+4. 在应用内添加供应商、API 地址和 Key，然后拉取模型并应用到 Codex。
+
+安装包不包含任何供应商地址、API Key 或个人 Codex 配置，所有连接信息都由你在首次使用时自行填写。
+
+[查看全部版本与发布说明](https://github.com/Jenn-zn/Zodex/releases) · [校验值与备用下载](https://github.com/Jenn-zn/Zodex/releases/tag/v0.3.13)
+
+> 当前公开安装包支持 Windows x64。macOS 用户可先参考桌面端文档从源码构建。
+
 ## ⚡ 快速开始
 
 ### 方式一：Docker 部署 Web 版
