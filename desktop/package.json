@@ -1,0 +1,15 @@
+{
+  "name": "codex-switch-desktop",
+  "private": true,
+  "version": "0.3.13",
+  "description": "Codex Switch 桌面端（Tauri 壳 + 内嵌 Go 后端 sidecar）",
+  "scripts": {
+    "tauri": "tauri",
+    "prepare-sidecar": "node ../scripts/prepare-sidecar.js",
+    "dev": "node ../scripts/prepare-sidecar.js && node ../scripts/tauri.js dev",
+    "build": "node ../scripts/prepare-sidecar.js && node ../scripts/tauri.js build"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "^2"
+  }
+}

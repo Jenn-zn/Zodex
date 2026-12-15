@@ -1,0 +1,54 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "Zodex",
+  "version": "0.3.13",
+  "identifier": "com.baseswitch.codex",
+  "build": {
+    "beforeBuildCommand": "npm --prefix ../web run build",
+    "beforeDevCommand": "npm --prefix ../web run dev",
+    "frontendDist": "../../web/dist",
+    "devUrl": "http://localhost:3000"
+  },
+  "app": {
+    "withGlobalTauri": true,
+    "windows": [
+      {
+        "label": "main",
+        "title": "Zodex",
+        "width": 1280,
+        "height": 800,
+        "minWidth": 960,
+        "minHeight": 640,
+        "resizable": true
+      },
+      {
+        "label": "float",
+        "title": "Zodex 悬浮窗",
+        "url": "float.html",
+        "width": 48,
+        "height": 48,
+        "minWidth": 48,
+        "minHeight": 48,
+        "maxWidth": 48,
+        "maxHeight": 48,
+        "resizable": true,
+        "maximizable": false,
+        "minimizable": false,
+        "closable": false,
+        "decorations": false,
+        "transparent": true,
+        "shadow": false,
+        "alwaysOnTop": true,
+        "skipTaskbar": true,
+        "visible": false
+      }
+    ],
+    "security": { "csp": null }
+  },
+  "bundle": {
+    "active": true,
+    "targets": ["dmg"],
+    "icon": ["icons/icon.png", "icons/icon.ico", "icons/icon.icns"],
+    "externalBin": ["binaries/baseswitch"]
+  }
+}

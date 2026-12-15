@@ -1,0 +1,23 @@
+[package]
+name = "baseswitch-desktop"
+version = "0.3.13"
+edition = "2021"
+description = "Zodex desktop shell (Tauri + embedded Go backend sidecar)"
+
+[dependencies]
+launcher = { path = "../launcher" }
+tauri = { version = "2", features = ["tray-icon"] }
+tauri-plugin-shell = "2"
+serde_json = "1"
+windows = { version = "0.62", features = ["Win32_Foundation", "Win32_UI_WindowsAndMessaging"] }
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+# tauri-build 读取包元数据；tauri-winres 表用于 Windows 可执行文件的版本资源
+[package.metadata.tauri-winres]
+ProductName = "Zodex"
+FileDescription = "Zodex - Codex 多基模并行管理器"
+CompanyName = "Zodex"
+LegalCopyright = ""
+

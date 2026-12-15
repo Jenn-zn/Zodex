@@ -1,0 +1,92 @@
+name: build-desktop
+
+# 双平台隔离打包：Windows 与 macOS 各跑各的 runner，
+# 工具链、缓存、产物目录天然隔离，互不影响。
+# 手动触发（Actions 页面）或打 v* 标签时触发。
+
+on:
+  workflow_dispatch:
+  push:
+    tags: ['v*']
+
+env:
+  CI: true
+
+jobs:
+  windows:
+    name: Windows (NSIS x64)
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.27'
+          cache-dependency-path: server/go.sum
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - uses: dtolnay/rust-toolchain@stable
+
+      - name: 安装前端依赖
+        run: npm ci
+        working-directory: web
+
+      - name: 安装桌面端依赖
+        run: npm ci
+        working-directory: desktop
+
+      - name: 构建 Go sidecar（windows/amd64）
+        run: node scripts/prepare-sidecar.js
+
+      - name: 打 NSIS 安装包
+        run: node scripts/tauri.js build --bundles nsis
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Zodex-windows-x64
+          path: desktop/src-tauri/target/release/bundle/nsis/*.exe
+          retention-days: 30
+
+  macos:
+    name: macOS (DMG universal)
+    runs-on: macos-latest # arm64 runner，cross 出 Intel  half
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.27'
+          cache-dependency-path: server/go.sum
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: x86_64-apple-darwin, aarch64-apple-darwin
+
+      - name: 安装前端依赖
+        run: npm ci
+        working-directory: web
+
+      - name: 安装桌面端依赖
+        run: npm ci
+        working-directory: desktop
+
+      - name: 构建 Go sidecar（M 系 + Intel 双架构）
+        run: |
+          node scripts/prepare-sidecar.js aarch64-apple-darwin
+          node scripts/prepare-sidecar.js x86_64-apple-darwin
+
+      - name: 打 universal DMG
+        run: node scripts/tauri.js build --bundles dmg --target universal2-apple-darwin
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Zodex-macos-universal
+          path: desktop/src-tauri/target/universal2-apple-darwin/release/bundle/dmg/*.dmg
+          retention-days: 30

@@ -1,0 +1,84 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* 浅色主题：柔和暖灰底 + 白色卡片 + 靛蓝主色 */
+    --background: 228 33% 97%;
+    --foreground: 234 26% 16%;
+    --card: 0 0% 100%;
+    --card-foreground: 234 26% 16%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 234 26% 16%;
+    --primary: 245 75% 59%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 240 30% 96%;
+    --secondary-foreground: 245 45% 35%;
+    --muted: 240 24% 95%;
+    --muted-foreground: 234 12% 46%;
+    --accent: 245 60% 96%;
+    --accent-foreground: 245 58% 45%;
+    --destructive: 0 72% 55%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 240 20% 90%;
+    --input: 240 20% 90%;
+    --ring: 245 75% 59%;
+    --radius: 0.75rem;
+    --sidebar-background: 0 0% 100%;
+    --sidebar-foreground: 234 16% 34%;
+    --sidebar-primary: 245 75% 59%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 245 60% 96%;
+    --sidebar-accent-foreground: 245 58% 45%;
+    --sidebar-border: 240 20% 91%;
+    --sidebar-ring: 245 75% 59%;
+  }
+
+  .dark {
+    /* 深色主题（可选）：柔和深蓝灰，不再是纯黑 */
+    --background: 234 30% 10%;
+    --foreground: 240 30% 96%;
+    --card: 234 26% 14%;
+    --card-foreground: 240 30% 96%;
+    --popover: 234 26% 14%;
+    --popover-foreground: 240 30% 96%;
+    --primary: 245 80% 70%;
+    --primary-foreground: 245 60% 12%;
+    --secondary: 234 20% 20%;
+    --secondary-foreground: 240 30% 92%;
+    --muted: 234 20% 20%;
+    --muted-foreground: 234 15% 62%;
+    --accent: 245 35% 22%;
+    --accent-foreground: 245 70% 82%;
+    --destructive: 0 62% 50%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 234 18% 24%;
+    --input: 234 18% 26%;
+    --ring: 245 80% 70%;
+    --sidebar-background: 234 28% 12%;
+    --sidebar-foreground: 234 15% 68%;
+    --sidebar-primary: 245 80% 70%;
+    --sidebar-primary-foreground: 245 60% 12%;
+    --sidebar-accent: 245 35% 20%;
+    --sidebar-accent-foreground: 245 70% 82%;
+    --sidebar-border: 234 18% 22%;
+    --sidebar-ring: 245 80% 70%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground antialiased;
+  }
+}
+
+@layer components {
+  /* 卡片统一柔和投影 */
+  .soft-card {
+    @apply shadow-[0_1px_3px_rgba(30,27,75,0.06),0_4px_16px_rgba(30,27,75,0.05)];
+  }
+}

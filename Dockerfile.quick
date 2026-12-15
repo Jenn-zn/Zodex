@@ -1,0 +1,20 @@
+# 快速重建：跳过后端/前端完整构建链，直接使用预编译二进制和已构建的前端产物
+# 用于仅改动 server/ Go 代码时的快速迭代；完整构建仍使用根目录 Dockerfile
+ARG REGISTRY=docker.io/library
+FROM ${REGISTRY}/alpine:3.20
+RUN adduser -D -u 10001 appuser && mkdir -p /data /codex-home && chown appuser /data
+COPY server/baseswitch-linux /usr/local/bin/baseswitch
+COPY tmp-web-dist /app/web/dist
+USER appuser
+
+ENV BASESWITCH_PORT=8420 \
+    BASESWITCH_ROUTER_PORT=8421 \
+    BASESWITCH_CODEX_HOME=/codex-home \
+    BASESWITCH_DATA_DIR=/data \
+    BASESWITCH_WEB_DIR=/app/web/dist
+
+EXPOSE 8420 8421
+HEALTHCHECK --interval=30s --timeout=3s \
+  CMD wget -qO- http://127.0.0.1:8421/healthz >/dev/null 2>&1 || exit 1
+
+ENTRYPOINT ["baseswitch"]

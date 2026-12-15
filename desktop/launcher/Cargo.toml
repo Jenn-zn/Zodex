@@ -1,0 +1,8 @@
+[package]
+name = "launcher"
+version = "0.3.13"
+edition = "2021"
+description = "Codex Switch 桌面端启动器纯逻辑（配置/端口/令牌/就绪探测），不依赖 Tauri，可独立单测"
+
+[dependencies]
+getrandom = "0.2"

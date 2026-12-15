@@ -1,0 +1,20 @@
+services:
+  baseswitch:
+    build: .
+    image: codex-switch:latest
+    container_name: codex-switch
+    ports:
+      - "8420:8420"   # 管理后台 + 前端
+      - "8421:8421"   # 聚合端点（Codex 指向这里）
+    volumes:
+      # Codex 配置目录（Linux/macOS: ~/.codex，Windows: %USERPROFILE%\.codex）
+      - ${CODEX_HOME:-~/.codex}:/codex-home
+      # 应用数据（供应商档案/加密密钥/备份/日志）
+      - ./data:/data
+    environment:
+      # 可选：访问令牌，设置后所有 /api 需带 Bearer
+      # BASESWITCH_TOKEN: change-me
+      # 可选：32 字节十六进制主密钥；不设置则首启自动生成存 /data/master.key
+      # BASESWITCH_MASTER_KEY: ""
+      TZ: Asia/Shanghai
+    restart: unless-stopped

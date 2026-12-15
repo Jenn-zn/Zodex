@@ -1,0 +1,35 @@
+# Local secrets and runtime data
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+data/
+server/data/
+
+# Local debugging artifacts (never publish screenshots or probe binaries)
+/*.png
+/*.jpg
+/*.jpeg
+server/baseswitch-gui-test.exe
+
+node_modules/
+web/dist/
+tools/
+.tools/
+.tools-mac/
+.tools-linux/
+data/
+server/data/
+server/baseswitch.exe
+*.log
+.shots/
+desktop/src-tauri/target/
+desktop/src-tauri/binaries/
+desktop/src-tauri/gen/
+desktop/node_modules/
+.env.local
+server/baseswitch
+tmp-*
+server/baseswitch-linux
+tmp-web-dist/
