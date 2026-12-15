@@ -12,7 +12,7 @@
   [![Tauri](https://img.shields.io/badge/Tauri-Desktop-FFC131?style=flat-square&logo=tauri&logoColor=white)](https://tauri.app/)
   [![Docker](https://img.shields.io/badge/Docker-Ready-2496ED?style=flat-square&logo=docker&logoColor=white)](https://www.docker.com/)
 
-  [快速开始](#-快速开始) · [核心能力](#-核心能力) · [使用方式](#-使用方式) · [本地开发](#-本地开发)
+  [📖 使用操作手册](docs/USER_GUIDE.md) · [下载安装](#-下载安装) · [核心能力](#-核心能力) · [本地开发](#-本地开发)
 
 </div>
 
