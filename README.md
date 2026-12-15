@@ -81,7 +81,7 @@ Zodex 负责接入与路由，模型能力、额度和可用性仍由对应供�
 
 安装包不包含任何供应商地址、API Key 或个人 Codex 配置，所有连接信息都由你在首次使用时自行填写。
 
-### macOS 桌面版（Intel x64）
+### macOS 桌面版
 
 [**⬇️ 下载 Zodex v0.3.13 macOS x64 DMG**](https://github.com/Jenn-zn/Zodex/releases/download/v0.3.13/Zodex_0.3.13_x64.dmg)
 
