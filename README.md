@@ -81,9 +81,17 @@ Zodex 负责接入与路由，模型能力、额度和可用性仍由对应供�
 
 安装包不包含任何供应商地址、API Key 或个人 Codex 配置，所有连接信息都由你在首次使用时自行填写。
 
-[查看全部版本与发布说明](https://github.com/Jenn-zn/Zodex/releases) · [校验值与备用下载](https://github.com/Jenn-zn/Zodex/releases/tag/v0.3.13)
+### macOS 桌面版（Intel x64）
 
-> 当前公开安装包支持 Windows x64。macOS 用户可先参考桌面端文档从源码构建。
+[**⬇️ 下载 Zodex v0.3.13 macOS x64 DMG**](https://github.com/Jenn-zn/Zodex/releases/download/v0.3.13/Zodex_0.3.13_x64.dmg)
+
+1. 下载并打开 `Zodex_0.3.13_x64.dmg`。
+2. 将 **Zodex** 拖入「应用程序」目录。
+3. 启动应用后，添加供应商、API 地址和 Key，然后拉取模型并应用到 Codex。
+
+此 DMG 为 **Intel x64** 架构；Apple Silicon 原生 ARM 包不在当前版本中。
+
+[查看全部版本与发布说明](https://github.com/Jenn-zn/Zodex/releases) · [校验值与备用下载](https://github.com/Jenn-zn/Zodex/releases/tag/v0.3.13)
 
 ## ⚡ 快速开始
 

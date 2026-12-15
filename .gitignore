@@ -33,3 +33,4 @@ server/baseswitch
 tmp-*
 server/baseswitch-linux
 tmp-web-dist/
+release-assets/
